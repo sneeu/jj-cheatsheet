@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jj Cheat Sheet</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #232637;
+    --border: #2e3148;
+    --accent: #7c6af7;
+    --accent2: #f76a8c;
+    --accent3: #6af7c8;
+    --text: #e2e4f0;
+    --muted: #8b8fa8;
+    --git: #f0883e;
+    --jj: #7c6af7;
+    --code-bg: #0d0f18;
+    --tag-bg: #2a2150;
+    --tag-text: #b8b0f5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: .9rem;
+  }
+  .concept-bar {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent3);
+    border-radius: 6px;
+    padding: .75rem 1rem;
+    margin-bottom: 2rem;
+    font-size: .85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .concept-bar strong { color: var(--accent3); }
+  .concept-bar code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: .82rem;
+    color: #e2e4f0;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+  }
+  .filter-label { color: var(--muted); font-size: .8rem; margin-right: .25rem; }
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: .3rem .75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: .8rem;
+    transition: all .15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--tag-bg);
+    border-color: var(--accent);
+    color: var(--tag-text);
+  }
+  .search {
+    margin-left: auto;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: .35rem .75rem;
+    border-radius: 20px;
+    font-size: .85rem;
+    outline: none;
+    width: 200px;
+    transition: border-color .15s;
+  }
+  .search:focus { border-color: var(--accent); }
+  .search::placeholder { color: var(--muted); }
+  .section {
+    margin-bottom: 2rem;
+  }
+  .section-title {
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: .75rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: .75rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-desc {
+    color: var(--text);
+    font-size: .875rem;
+    margin-bottom: .6rem;
+    font-weight: 500;
+  }
+  .cmd-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    margin-bottom: .35rem;
+    font-size: .82rem;
+  }
+  .cmd-row:last-child { margin-bottom: 0; }
+  .label {
+    flex-shrink: 0;
+    width: 28px;
+    font-weight: 700;
+    font-size: .68rem;
+    padding: 2px 0;
+    text-align: center;
+    border-radius: 3px;
+    margin-top: 1px;
+  }
+  .label.git {
+    background: rgba(240,136,62,.15);
+    color: var(--git);
+    border: 1px solid rgba(240,136,62,.3);
+  }
+  .label.jj {
+    background: rgba(124,106,247,.15);
+    color: var(--jj);
+    border: 1px solid rgba(124,106,247,.3);
+  }
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .8rem;
+    line-height: 1.6;
+    word-break: break-all;
+  }
+  .meta {
+    color: var(--muted);
+    font-style: italic;
+    font-size: .8rem;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: .65rem;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: .4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    vertical-align: middle;
+  }
+  .note {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: .4rem;
+    padding-top: .4rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .note strong { color: var(--accent3); }
+  .hidden { display: none; }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    body { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Jujutsu (jj) Cheat Sheet</h1>
+<p class="subtitle">For experienced git users — git analogues alongside every jj command.</p>
+
+<div class="concept-bar">
+  <strong>Key mental shifts:</strong>
+  The working copy is always a real commit in jj (called <code>@</code>). There's no staging area — edits are automatically part of the current change. Branches are called <strong>bookmarks</strong>. <code>@</code> = current change, <code>@-</code> = parent, <code>@+</code> = child. Every change has a short <strong>change ID</strong> (like <code>qpvuntsm</code>) that is stable even across rebases — plus a <strong>commit ID</strong> (SHA) that changes. You almost always refer to changes by their change ID.
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="navigation">Navigation</button>
+  <button class="filter-btn" data-filter="commits">Commits</button>
+  <button class="filter-btn" data-filter="branches">Bookmarks</button>
+  <button class="filter-btn" data-filter="rewrite">Rewrite</button>
+  <button class="filter-btn" data-filter="remote">Remote</button>
+  <button class="filter-btn" data-filter="log">Log & Diff</button>
+  <button class="filter-btn" data-filter="undo">Undo</button>
+  <input class="search" type="text" placeholder="Search commands…" id="search">
+</div>
+
+<div id="sections-root"></div>
+
+<script>
+const data = [
+  {
+    section: "Log & Diff",
+    tag: "log",
+    cards: [
+      {
+        desc: "Show commit log",
+        git: "git log --oneline --graph",
+        jj: "jj log",
+        note: "jj log is beautiful by default — shows change IDs, bookmarks, author, relative time, description, and an ASCII graph."
+      },
+      {
+        desc: "Log with more detail / all refs",
+        git: "git log --all --oneline --graph",
+        jj: "jj log -r 'all()'",
+        note: "<strong>-r</strong> takes a revset expression. <code>all()</code> shows everything including remote bookmarks."
+      },
+      {
+        desc: "Show what changed in a commit",
+        git: "git show «sha»",
+        jj: "jj show «id»",
+        note: "Omit the ID to show the current change (<code>@</code>)."
+      },
+      {
+        desc: "Diff working copy vs parent",
+        git: "git diff HEAD",
+        jj: "jj diff",
+      },
+      {
+        desc: "Diff a specific change",
+        git: "git diff «sha»^ «sha»",
+        jj: "jj diff -r «id»",
+      },
+      {
+        desc: "Diff between two commits",
+        git: "git diff «sha1» «sha2»",
+        jj: "jj diff -r «id1»..«id2»",
+      },
+      {
+        desc: "Show file status (what's changed)",
+        git: "git status",
+        jj: "jj status",
+      },
+    ]
+  },
+  {
+    section: "Navigation (Checkout / Switch)",
+    tag: "navigation",
+    cards: [
+      {
+        desc: "Switch to an existing bookmark (branch)",
+        git: "git checkout «branch»",
+        jj: "jj new «bookmark»  or  jj edit «id»",
+        note: "<strong>jj new</strong> creates a new empty change on top of the target — the usual workflow. <strong>jj edit</strong> moves <code>@</code> directly onto an existing change so you're editing it in-place."
+      },
+      {
+        desc: "Edit an existing commit in-place",
+        git: "git checkout «sha»  (detached HEAD)",
+        jj: "jj edit «id»",
+        note: "No detached HEAD concept — you just edit the change directly. Any edits are immediately part of it."
+      },
+      {
+        desc: "Go back to the parent commit",
+        git: "git checkout HEAD~1",
+        jj: "jj prev",
+      },
+      {
+        desc: "Go forward to a child commit",
+        git: "(no direct equivalent)",
+        jj: "jj next",
+      },
+    ]
+  },
+  {
+    section: "Creating & Editing Commits",
+    tag: "commits",
+    cards: [
+      {
+        desc: "Stage all & commit with message",
+        git: "git commit -am \"message\"",
+        jj: "jj commit -m \"message\"  or  jj ci -m \"message\"",
+        note: "This finalises the current change and starts a new empty one on top. No staging — all edits in <code>@</code> are automatically included."
+      },
+      {
+        desc: "Start a new empty change (then just edit files)",
+        git: "git commit --allow-empty  (then amend)",
+        jj: "jj new",
+        note: "The everyday replacement for 'make some edits then commit'. Just run <code>jj new</code>, edit files, then <code>jj describe</code> to set the message."
+      },
+      {
+        desc: "Set / amend the commit message",
+        git: "git commit --amend -m \"msg\"",
+        jj: "jj describe -m \"message\"",
+        note: "Works on any change, not just the latest. <code>jj describe «id»</code> to target a specific one."
+      },
+      {
+        desc: "Amend the current commit with new edits",
+        git: "git add -A && git commit --amend --no-edit",
+        jj: "(just edit the files — changes are auto-included in @)",
+        note: "There's nothing to do. The working copy <em>is</em> the commit. If you want to amend a parent, use <code>jj edit «id»</code> first."
+      },
+      {
+        desc: "Cherry-pick a commit",
+        git: "git cherry-pick «sha»",
+        jj: "jj duplicate «id»  (then rebase if needed)",
+        note: "Or: <code>jj new «id»</code> creates a child of any commit."
+      },
+    ]
+  },
+  {
+    section: "Bookmarks (Branches)",
+    tag: "branches",
+    cards: [
+      {
+        desc: "Create a new branch and switch to it",
+        git: "git checkout -b «branch»",
+        jj: "jj new -m \"msg\"  +  jj bookmark create «name»",
+        note: "Bookmarks are just pointers. Create the change first with <code>jj new</code>, then attach a bookmark to it. Or: <code>jj bookmark create «name» -r @</code>."
+      },
+      {
+        desc: "List all bookmarks (branches)",
+        git: "git branch -a",
+        jj: "jj bookmark list",
+      },
+      {
+        desc: "Rename a bookmark",
+        git: "git branch -m «old» «new»",
+        jj: "jj bookmark rename «old» «new»",
+      },
+      {
+        desc: "Move a bookmark to a different commit",
+        git: "git branch -f «branch» «sha»",
+        jj: "jj bookmark set «name» -r «id»",
+      },
+      {
+        desc: "Delete a bookmark",
+        git: "git branch -d «branch»",
+        jj: "jj bookmark delete «name»",
+      },
+      {
+        desc: "Track a remote bookmark",
+        git: "git branch --set-upstream-to=origin/«branch»",
+        jj: "jj bookmark track «name»@origin",
+      },
+    ]
+  },
+  {
+    section: "Rebase & Rewrite History",
+    tag: "rewrite",
+    cards: [
+      {
+        desc: "Interactive rebase (squash, reorder, edit)",
+        git: "git rebase -i HEAD~N",
+        jj: "jj rebase -r «id» -d «destination»  +  jj squash / jj split",
+        note: "There's no single interactive rebase TUI. Instead: <code>jj rebase</code> moves commits, <code>jj squash</code> merges a commit into its parent, <code>jj split</code> splits one commit into two."
+      },
+      {
+        desc: "Rebase current branch onto another",
+        git: "git rebase «target»",
+        jj: "jj rebase -b @ -d «target»",
+        note: "<strong>-b</strong> = the branch rooted at this change. <strong>-d</strong> = destination."
+      },
+      {
+        desc: "Rebase a single commit elsewhere",
+        git: "git rebase --onto «newbase» «parent» «sha»",
+        jj: "jj rebase -r «id» -d «newbase»",
+      },
+      {
+        desc: "Squash commit into its parent",
+        git: "git rebase -i  (then 'squash')",
+        jj: "jj squash",
+        note: "Squashes <code>@</code> into its parent. Use <code>jj squash -r «id»</code> to target any commit. Opposite: <code>jj unsquash</code>."
+      },
+      {
+        desc: "Split a commit into two",
+        git: "git rebase -i  (then 'edit', then git reset HEAD~)",
+        jj: "jj split",
+        note: "Launches a diff editor letting you select which hunks go into the first vs second commit. Very powerful."
+      },
+      {
+        desc: "Merge a branch into current",
+        git: "git merge «branch»",
+        jj: "jj new @ «other-id»",
+        note: "Creates a new change with two parents — that's a merge commit. <code>@</code> = current, <code>«other-id»</code> = the other branch tip."
+      },
+      {
+        desc: "Move individual hunks between commits",
+        git: "git add -p  (partial stage)",
+        jj: "jj squash -i  or  jj move --from «id» --to «id»",
+        note: "<code>jj squash -i</code> opens an interactive diff to select which hunks to move to the parent."
+      },
+    ]
+  },
+  {
+    section: "Remote Operations",
+    tag: "remote",
+    cards: [
+      {
+        desc: "Fetch from remote",
+        git: "git fetch",
+        jj: "jj git fetch",
+      },
+      {
+        desc: "Pull (fetch + update)",
+        git: "git pull",
+        jj: "jj git fetch  (then jj rebase if needed)",
+        note: "There's no direct pull. Fetch updates remote bookmarks, then rebase your work onto the updated remote bookmark."
+      },
+      {
+        desc: "Push a bookmark to remote",
+        git: "git push origin «branch»",
+        jj: "jj git push -b «bookmark»",
+      },
+      {
+        desc: "Push all bookmarks",
+        git: "git push --all",
+        jj: "jj git push --all",
+      },
+      {
+        desc: "Force push",
+        git: "git push --force-with-lease",
+        jj: "jj git push -b «bookmark» --allow-new  (or --force)",
+        note: "jj will warn you if the remote has moved. Use <code>--force</code> to override."
+      },
+      {
+        desc: "Clone a repository",
+        git: "git clone «url»",
+        jj: "jj git clone «url»",
+      },
+      {
+        desc: "Add a remote",
+        git: "git remote add origin «url»",
+        jj: "jj git remote add origin «url»",
+      },
+    ]
+  },
+  {
+    section: "Undo & Recovery",
+    tag: "undo",
+    cards: [
+      {
+        desc: "Undo the last operation (any operation!)",
+        git: "git reflog  (then reset manually)",
+        jj: "jj undo",
+        note: "This is jj's killer feature — <code>jj undo</code> reverses the last <em>jj operation</em>, not just commits. Rebased by mistake? Deleted a bookmark? Undo it."
+      },
+      {
+        desc: "View operation history",
+        git: "git reflog",
+        jj: "jj op log",
+        note: "Shows every jj operation with IDs. Use <code>jj op undo «op-id»</code> to undo a specific one, or <code>jj op restore «op-id»</code> to jump to that state."
+      },
+      {
+        desc: "Discard all changes in working copy",
+        git: "git checkout -- .  or  git restore .",
+        jj: "jj restore",
+        note: "Restores <code>@</code> to match its parent. Use <code>jj restore --from «id»</code> to restore from any commit."
+      },
+      {
+        desc: "Restore a single file",
+        git: "git checkout «sha» -- path/to/file",
+        jj: "jj restore --from «id» path/to/file",
+      },
+      {
+        desc: "Revert a commit (new inverse commit)",
+        git: "git revert «sha»",
+        jj: "jj backout -r «id»",
+      },
+      {
+        desc: "Drop / abandon a commit entirely",
+        git: "git rebase --onto «parent» «sha» «child»",
+        jj: "jj abandon «id»",
+        note: "Removes the change from history. Descendant commits are rebased onto the abandoned commit's parent automatically."
+      },
+    ]
+  },
+];
+
+function renderAll(filterTag = 'all', search = '') {
+  const root = document.getElementById('sections-root');
+  root.innerHTML = '';
+  const q = search.toLowerCase();
+
+  data.forEach(section => {
+    if (filterTag !== 'all' && section.tag !== filterTag) return;
+
+    const cards = section.cards.filter(c => {
+      if (!q) return true;
+      return (c.desc + c.git + c.jj + (c.note||'')).toLowerCase().includes(q);
+    });
+    if (!cards.length) return;
+
+    const sec = document.createElement('div');
+    sec.className = 'section';
+    sec.innerHTML = `<div class="section-title">${section.section}</div>`;
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    cards.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-desc">${c.desc}</div>
+        <div class="cmd-row">
+          <span class="label git">git</span>
+          <code>${c.git}</code>
+        </div>
+        <div class="cmd-row">
+          <span class="label jj">jj</span>
+          <code>${c.jj}</code>
+        </div>
+        ${c.note ? `<div class="note">${c.note}</div>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+
+    sec.appendChild(grid);
+    root.appendChild(sec);
+  });
+
+  if (!root.children.length) {
+    root.innerHTML = '<p style="color:var(--muted);padding:2rem 0">No commands match your search.</p>';
+  }
+}
+
+let activeFilter = 'all';
+let searchVal = '';
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderAll(activeFilter, searchVal);
+  });
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  searchVal = e.target.value;
+  renderAll(activeFilter, searchVal);
+});
+
+renderAll();
+</script>
+</body>
+</html>
